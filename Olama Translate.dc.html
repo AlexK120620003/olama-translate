@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  @keyframes olamaBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes olamaPulse { from { opacity: 0.3; } to { opacity: 1; } }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, #e9e9ee 0%, #d9d9df 55%, #cdced4 100%); font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif; color: #1d1d1f; padding: 56px 40px 96px;">
+
+  <div style="max-width: 1180px; margin: 0 auto;">
+
+    <!-- ============ HEADER ============ -->
+    <div style="display: flex; align-items: flex-start; gap: 20px; margin-bottom: 14px;">
+      <div style="width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(160deg, #3a9bff 0%, #0a6fe0 100%); box-shadow: 0 8px 24px rgba(10,111,224,0.38), inset 0 1px 0 rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative;">
+        <div style="position: absolute; inset: 7px; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 999px;"></div>
+        <span style="font-size: 30px; font-weight: 700; color: #fff; letter-spacing: -0.04em; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">文<span style="font-size: 22px;">A</span></span>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #86868b; margin-bottom: 6px;">Дизайн-исследование · нативный macOS-переводчик</div>
+        <h1 style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 0;">Olama Translate</h1>
+        <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #515154; max-width: 64ch;">Нативное матовое стекло, как в macOS. Синий акцент остаётся одинаковым в тёмной и светлой теме — меняется только материал окна под цвет системы.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px;">
+      <span style="font-size: 13px; font-weight: 500; color: #1d1d1f; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 999px; padding: 7px 14px;">Geist · из дизайн-системы</span>
+      <span style="font-size: 13px; font-weight: 500; color: #1d1d1f; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 999px; padding: 7px 14px;">Матовое стекло · vibrancy</span>
+      <span style="font-size: 13px; font-weight: 500; color: #1d1d1f; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 999px; padding: 7px 14px;">Синий акцент в обеих темах</span>
+      <span style="font-size: 13px; font-weight: 500; color: #1d1d1f; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 999px; padding: 7px 14px;">EN ↔ RU · локально</span>
+    </div>
+
+    <!-- ============ SECTION 1 — POPUP (glass, blue) ============ -->
+    <div style="margin-top: 56px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #86868b;">01 · Мини-виджет</div>
+      <h2 style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px;">Всплывающий перевод — матовое стекло</h2>
+      <p style="margin: 0 0 28px; font-size: 15px; color: #6e6e73; max-width: 70ch;">Один и тот же виджет на тёмном и светлом рабочем столе. Стекло подстраивается под систему, а синий акцент — нет.</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+
+        <!-- On dark desktop -->
+        <div style="flex: 1; min-width: 340px;">
+          <div style="font-size: 13px; font-weight: 600; color: #1d1d1f; margin-bottom: 12px;">На тёмном рабочем столе</div>
+          <div style="border-radius: 18px; padding: 40px 34px; background: linear-gradient(150deg, #15233f 0%, #2a3a66 45%, #5a3f72 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); display: flex; justify-content: center;">
+            <div style="width: 320px; background: rgba(46,46,52,0.5); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px); border-radius: 16px; border: 0.5px solid rgba(255,255,255,0.16); box-shadow: 0 22px 55px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12); padding: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <button onClick="{{ swapPd }}" title="Поменять языки местами" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; border: 0.5px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #f5f5f7; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;">{{ pdSrcShort }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4aa3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>{{ pdTgtShort }}</button>
+                <button title="Открыть Olama Translate" style="width: 28px; height: 28px; border: none; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(235,235,245,0.7);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 600; color: rgba(235,235,245,0.6);">{{ pdSrcLabel }}</span>
+                <div style="display: flex; gap: 6px;">
+                  <button title="Копировать оригинал" style="width: 24px; height: 24px; border: none; background: rgba(255,255,255,0.1); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #ebebf5;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  <button title="Озвучить" style="width: 24px; height: 24px; border: none; background: rgba(255,255,255,0.1); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #ebebf5;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+                </div>
+              </div>
+              <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: #f5f5f7;">{{ pdSrcText }}</p>
+              <div style="height: 0.5px; background: rgba(255,255,255,0.14); margin: 0 -16px 14px;"></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 600; color: #4aa3ff;">{{ pdTgtLabel }}</span>
+                <div style="display: flex; gap: 6px;">
+                  <button title="Копировать перевод" style="width: 24px; height: 24px; border: none; background: rgba(10,132,255,0.18); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4aa3ff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  <button title="Озвучить" style="width: 24px; height: 24px; border: none; background: rgba(10,132,255,0.18); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4aa3ff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+                </div>
+              </div>
+              <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #4aa3ff; font-weight: 500;">{{ pdTgtText }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- On light desktop -->
+        <div style="flex: 1; min-width: 340px;">
+          <div style="font-size: 13px; font-weight: 600; color: #1d1d1f; margin-bottom: 12px;">На светлом рабочем столе</div>
+          <div style="border-radius: 18px; padding: 40px 34px; background: linear-gradient(150deg, #aec6e8 0%, #cabfe0 50%, #e6c6d4 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); display: flex; justify-content: center;">
+            <div style="width: 320px; background: rgba(250,250,252,0.6); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px); border-radius: 16px; border: 0.5px solid rgba(255,255,255,0.7); box-shadow: 0 22px 55px rgba(40,50,90,0.22), inset 0 1px 0 rgba(255,255,255,0.6); padding: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <button onClick="{{ swapPl }}" title="Поменять языки местами" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; border: 0.5px solid rgba(0,0,0,0.1); background: rgba(0,0,0,0.05); color: #1d1d1f; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;">{{ plSrcShort }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>{{ plTgtShort }}</button>
+                <button title="Открыть Olama Translate" style="width: 28px; height: 28px; border: none; background: rgba(0,0,0,0.06); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #6e6e73;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 600; color: #6e6e73;">{{ plSrcLabel }}</span>
+                <div style="display: flex; gap: 6px;">
+                  <button title="Копировать оригинал" style="width: 24px; height: 24px; border: none; background: rgba(0,0,0,0.06); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1d1d1f;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  <button title="Озвучить" style="width: 24px; height: 24px; border: none; background: rgba(0,0,0,0.06); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1d1d1f;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+                </div>
+              </div>
+              <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: #1d1d1f;">{{ plSrcText }}</p>
+              <div style="height: 0.5px; background: rgba(0,0,0,0.12); margin: 0 -16px 14px;"></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-size: 12px; font-weight: 600; color: #0a84ff;">{{ plTgtLabel }}</span>
+                <div style="display: flex; gap: 6px;">
+                  <button title="Копировать перевод" style="width: 24px; height: 24px; border: none; background: rgba(10,132,255,0.12); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #0a84ff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                  <button title="Озвучить" style="width: 24px; height: 24px; border: none; background: rgba(10,132,255,0.12); border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #0a84ff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+                </div>
+              </div>
+              <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #0a84ff; font-weight: 500;">{{ plTgtText }}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ SECTION 2 — MAIN WINDOW (glass) ============ -->
+    <div style="margin-top: 72px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #86868b;">02 · Полное окно</div>
+      <h2 style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px;">Приложение с вкладками <span style="color: #86868b; font-weight: 500; font-size: 18px;">— кликабельно</span></h2>
+      <p style="margin: 0 0 28px; font-size: 15px; color: #6e6e73; max-width: 70ch;">Стеклянное окно над рабочим столом. Переключи тему — материал станет светлым или тёмным, а синий останется тем же. Перевод · Чат с Ollama · Умный редактор · Настройки.</p>
+
+      <!-- Desktop backdrop -->
+      <div style="border-radius: 22px; padding: 46px 30px; background: linear-gradient(140deg, #1d3157 0%, #4a4a85 45%, #9a5f80 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);">
+
+        <!-- macOS glass window -->
+        <div style="max-width: 940px; margin: 0 auto; border-radius: 13px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.25); border: 0.5px solid rgba(255,255,255,0.18); --wbg: {{ wbg }}; --wtitle: {{ wtitle }}; --wsurf: {{ wsurf }}; --wsurf2: {{ wsurf2 }}; --wtext: {{ wtext }}; --wmuted: {{ wmuted }}; --wborder: {{ wborder }}; --wdiv: {{ wdiv }}; --wsubtle: {{ wsubtle }}; --tTranslateBg: {{ tTranslateBg }}; --tTranslateFg: {{ tTranslateFg }}; --tChatBg: {{ tChatBg }}; --tChatFg: {{ tChatFg }}; --tEditorBg: {{ tEditorBg }}; --tEditorFg: {{ tEditorFg }}; --tSettingsBg: {{ tSettingsBg }}; --tSettingsFg: {{ tSettingsFg }}; --segLightBg: {{ segLightBg }}; --segLightFg: {{ segLightFg }}; --segDarkBg: {{ segDarkBg }}; --segDarkFg: {{ segDarkFg }}; background: var(--wbg, rgba(36,36,40,0.72)); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px);">
+
+          <!-- Title bar -->
+          <div style="height: 44px; background: var(--wtitle, rgba(48,48,52,0.5)); border-bottom: 0.5px solid var(--wborder, rgba(255,255,255,0.14)); display: flex; align-items: center; padding: 0 16px; position: relative;">
+            <div style="display: flex; gap: 8px;">
+              <span style="width: 12px; height: 12px; border-radius: 999px; background: #ff5f57;"></span>
+              <span style="width: 12px; height: 12px; border-radius: 999px; background: #febc2e;"></span>
+              <span style="width: 12px; height: 12px; border-radius: 999px; background: #28c840;"></span>
+            </div>
+            <div style="position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+              <span style="width: 17px; height: 17px; border-radius: 5px; background: linear-gradient(160deg, #3a9bff, #0a6fe0); display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; font-weight: 700;">文</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--wtext, #f5f5f7);">Olama Translate</span>
+            </div>
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 8px; z-index: 2;">
+              <button onClick="{{ toggleTheme }}" title="Сменить тему системы" style="height: 28px; padding: 0 11px; border-radius: 8px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf2, rgba(255,255,255,0.14)); color: var(--wtext, #f5f5f7); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">{{ themeIcon }} {{ themeLabel }}</button>
+            </div>
+          </div>
+
+          <!-- Toolbar / tabs -->
+          <div style="display: flex; gap: 4px; padding: 8px 14px; background: var(--wtitle, rgba(48,48,52,0.5)); border-bottom: 0.5px solid var(--wborder, rgba(255,255,255,0.14));">
+            <button onClick="{{ goTranslate }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border: none; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 500; background: var(--tTranslateBg, #0a84ff); color: var(--tTranslateFg, #fff);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>Перевод</button>
+            <button onClick="{{ goChat }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border: none; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 500; background: var(--tChatBg, transparent); color: var(--tChatFg, rgba(235,235,245,0.6));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Чат</button>
+            <button onClick="{{ goEditor }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border: none; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 500; background: var(--tEditorBg, transparent); color: var(--tEditorFg, rgba(235,235,245,0.6));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Редактор</button>
+            <button onClick="{{ goSettings }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border: none; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 500; background: var(--tSettingsBg, transparent); color: var(--tSettingsFg, rgba(235,235,245,0.6));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg>Настройки</button>
+          </div>
+
+          <!-- Content -->
+          <div style="height: 472px; overflow: hidden; position: relative;">
+
+            <!-- TRANSLATE -->
+            <sc-if value="{{ isTranslate }}" hint-placeholder-val="{{ true }}">
+            <div style="height: 472px; display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 0.5px solid var(--wdiv, rgba(255,255,255,0.09));">
+                <div style="font-size: 13px; font-weight: 600; color: var(--wtext, #f5f5f7); padding: 6px 12px; border-radius: 8px; background: var(--wsurf2, rgba(255,255,255,0.14));">{{ tSrc }}</div>
+                <button onClick="{{ swapTrans }}" style="width: 30px; height: 30px; border-radius: 8px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf, rgba(255,255,255,0.08)); color: #0a84ff; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg></button>
+                <div style="font-size: 13px; font-weight: 600; color: var(--wtext, #f5f5f7); padding: 6px 12px; border-radius: 8px; background: var(--wsurf2, rgba(255,255,255,0.14));">{{ tTgt }}</div>
+                <span style="margin-left: auto; font-size: 12px; color: var(--wmuted, rgba(235,235,245,0.6)); display: flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; border-radius: 999px; background: #28c840;"></span>llama3 · локально</span>
+              </div>
+              <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr;">
+                <div style="padding: 20px; border-right: 0.5px solid var(--wdiv, rgba(255,255,255,0.09)); display: flex; flex-direction: column;">
+                  <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wmuted, rgba(235,235,245,0.6)); margin-bottom: 12px;">{{ tSrc }}</div>
+                  <p style="flex: 1; margin: 0; font-size: 19px; line-height: 1.55; color: var(--wtext, #f5f5f7);">{{ tSrcText }}</p>
+                  <div style="display: flex; gap: 8px; margin-top: 14px;">
+                    <button style="height: 34px; width: 34px; border-radius: 9px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf, rgba(255,255,255,0.08)); color: var(--wtext, #f5f5f7); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+                    <button style="height: 34px; padding: 0 14px; border-radius: 9px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf, rgba(255,255,255,0.08)); color: var(--wmuted, rgba(235,235,245,0.6)); cursor: pointer; font-family: inherit; font-size: 13px;">Очистить</button>
+                  </div>
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; background: var(--wsubtle, rgba(255,255,255,0.03));">
+                  <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #0a84ff; margin-bottom: 12px;">{{ tTgt }}</div>
+                  <p style="flex: 1; margin: 0; font-size: 19px; line-height: 1.55; color: var(--wtext, #f5f5f7); font-weight: 500;">{{ tTgtText }}</p>
+                  <div style="display: flex; gap: 8px; margin-top: 14px;">
+                    <button style="height: 34px; padding: 0 16px; border-radius: 9px; border: none; background: #0a84ff; color: #fff; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Копировать</button>
+                    <button style="height: 34px; width: 34px; border-radius: 9px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf, rgba(255,255,255,0.08)); color: var(--wtext, #f5f5f7); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </sc-if>
+
+            <!-- CHAT -->
+            <sc-if value="{{ isChat }}">
+            <div style="height: 472px; display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 0.5px solid var(--wdiv, rgba(255,255,255,0.09));">
+                <button style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf2, rgba(255,255,255,0.14)); color: var(--wtext, #f5f5f7); cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500;"><span style="width: 7px; height: 7px; border-radius: 999px; background: #28c840;"></span>llama3:8b<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+                <span style="font-size: 12px; color: var(--wmuted, rgba(235,235,245,0.6)); display: flex; align-items: center; gap: 6px;">Локально · приватно · офлайн</span>
+              </div>
+              <div style="flex: 1; overflow: hidden; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+                <div style="align-self: flex-end; max-width: 78%; background: #0a84ff; color: #fff; padding: 11px 15px; border-radius: 16px 16px 4px 16px; font-size: 14.5px; line-height: 1.5;">How do I say “looking forward to it” more formally?</div>
+                <div style="align-self: flex-start; max-width: 85%; background: var(--wsurf, rgba(255,255,255,0.08)); color: var(--wtext, #f5f5f7); padding: 13px 16px; border-radius: 16px 16px 16px 4px; font-size: 14.5px; line-height: 1.55; border: 0.5px solid var(--wborder, rgba(255,255,255,0.12));">A more formal option is <b>“I anticipate it with great interest.”</b> In a business email, <b>“I look forward to it.”</b> works well.<br><br>In Russian: <span style="color: #4aa3ff;">«С нетерпением жду этого.»</span></div>
+                <div style="align-self: flex-start; display: flex; align-items: center; gap: 6px; color: var(--wmuted, rgba(235,235,245,0.6)); font-size: 13px;"><span style="width: 6px; height: 6px; border-radius: 999px; background: currentColor; animation: olamaPulse 0.8s ease-in-out infinite alternate;"></span>llama3 печатает…</div>
+              </div>
+              <div style="padding: 12px 16px 16px;">
+                <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                  <span style="font-size: 12px; color: var(--wtext, #f5f5f7); background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.14)); padding: 6px 12px; border-radius: 999px; cursor: pointer;">Объясни</span>
+                  <span style="font-size: 12px; color: var(--wtext, #f5f5f7); background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.14)); padding: 6px 12px; border-radius: 999px; cursor: pointer;">Перефразируй</span>
+                  <span style="font-size: 12px; color: var(--wtext, #f5f5f7); background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.14)); padding: 6px 12px; border-radius: 999px; cursor: pointer;">Исправь грамматику</span>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: flex-end; background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); border-radius: 14px; padding: 8px 8px 8px 16px;">
+                  <span style="flex: 1; font-size: 14.5px; color: var(--wmuted, rgba(235,235,245,0.6)); padding: 7px 0;">Спроси что угодно у локальной модели…</span>
+                  <button style="width: 36px; height: 36px; border-radius: 10px; border: none; background: #0a84ff; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button>
+                </div>
+              </div>
+            </div>
+            </sc-if>
+
+            <!-- EDITOR -->
+            <sc-if value="{{ isEditor }}">
+            <div style="height: 472px; display: flex; flex-direction: column; padding: 22px;">
+              <div style="background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.14)); border-radius: 14px; padding: 16px 18px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                  <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wmuted, rgba(235,235,245,0.6));">{{ eTop }}</span>
+                  <button style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 8px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf2, rgba(255,255,255,0.14)); color: var(--wtext, #f5f5f7); cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 500;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Копировать</button>
+                </div>
+                <p style="margin: 0; font-size: 18px; line-height: 1.55; color: var(--wtext, #f5f5f7);">{{ eTopText }}<span style="display: inline-block; width: 2px; height: 19px; background: #0a84ff; margin-left: 1px; vertical-align: -3px; animation: olamaBlink 1.1s steps(1) infinite;"></span></p>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0;">
+                <div style="flex: 1; height: 0.5px; background: var(--wdiv, rgba(255,255,255,0.12));"></div>
+                <button onClick="{{ swapEditor }}" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 999px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.2)); background: var(--wsurf2, rgba(255,255,255,0.14)); color: #0a84ff; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 3 4 4-4 4"></path><path d="M21 7H7"></path><path d="m7 21-4-4 4-4"></path><path d="M3 17h14"></path></svg>{{ eSwapLabel }}</button>
+                <div style="flex: 1; height: 0.5px; background: var(--wdiv, rgba(255,255,255,0.12));"></div>
+              </div>
+              <div style="flex: 1; background: rgba(10,132,255,0.08); border: 0.5px solid rgba(10,132,255,0.3); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                  <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0a84ff;">{{ eBottom }}</span>
+                  <div style="display: flex; gap: 8px;">
+                    <button style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 8px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf2, rgba(255,255,255,0.14)); color: var(--wtext, #f5f5f7); cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 500;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Копировать</button>
+                    <button style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 8px; border: none; background: #0a84ff; color: #fff; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Править здесь</button>
+                  </div>
+                </div>
+                <p style="flex: 1; margin: 0; font-size: 18px; line-height: 1.55; color: var(--wtext, #f5f5f7); font-weight: 500;">{{ eBottomText }}</p>
+                <div style="font-size: 12px; color: var(--wmuted, rgba(235,235,245,0.6)); margin-top: 8px;">Нажми «{{ eSwapLabel }}», чтобы продолжить писать на другом языке — курсор перейдёт сюда.</div>
+              </div>
+            </div>
+            </sc-if>
+
+            <!-- SETTINGS -->
+            <sc-if value="{{ isSettings }}">
+            <div style="height: 472px; overflow: auto; padding: 22px 24px;">
+              <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wmuted, rgba(235,235,245,0.6)); margin: 0 0 8px 4px;">Модель</div>
+              <div style="background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.12)); border-radius: 12px; overflow: hidden; margin-bottom: 22px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 0.5px solid var(--wdiv, rgba(255,255,255,0.08));">
+                  <span style="font-size: 14px; color: var(--wtext, #f5f5f7);">Модель Ollama</span>
+                  <button style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 8px; border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); background: var(--wsurf2, rgba(255,255,255,0.14)); color: var(--wtext, #f5f5f7); cursor: pointer; font-family: inherit; font-size: 13px;">llama3:8b<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px;">
+                  <div><div style="font-size: 14px; color: var(--wtext, #f5f5f7);">Статус сервера</div><div style="font-size: 12px; color: var(--wmuted, rgba(235,235,245,0.6)); margin-top: 2px;">localhost:11434</div></div>
+                  <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #30d158;"><span style="width: 7px; height: 7px; border-radius: 999px; background: #30d158;"></span>Подключено</span>
+                </div>
+              </div>
+
+              <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wmuted, rgba(235,235,245,0.6)); margin: 0 0 8px 4px;">Языки и тема</div>
+              <div style="background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.12)); border-radius: 12px; overflow: hidden; margin-bottom: 22px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 0.5px solid var(--wdiv, rgba(255,255,255,0.08));">
+                  <span style="font-size: 14px; color: var(--wtext, #f5f5f7);">Пара языков</span>
+                  <span style="font-size: 13px; color: var(--wmuted, rgba(235,235,245,0.6));">English ↔ Русский</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px;">
+                  <span style="font-size: 14px; color: var(--wtext, #f5f5f7);">Тема системы</span>
+                  <div style="display: flex; background: var(--wsurf2, rgba(255,255,255,0.14)); border-radius: 8px; padding: 2px;">
+                    <button onClick="{{ setLight }}" style="font-family: inherit; font-size: 12.5px; font-weight: 500; padding: 5px 14px; border-radius: 7px; border: none; cursor: pointer; background: var(--segLightBg, transparent); color: var(--segLightFg, rgba(235,235,245,0.6));">Светлая</button>
+                    <button onClick="{{ setDark }}" style="font-family: inherit; font-size: 12.5px; font-weight: 500; padding: 5px 14px; border-radius: 7px; border: none; cursor: pointer; background: var(--segDarkBg, #0a84ff); color: var(--segDarkFg, #fff);">Тёмная</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wmuted, rgba(235,235,245,0.6)); margin: 0 0 8px 4px;">Горячие клавиши и запуск</div>
+              <div style="background: var(--wsurf, rgba(255,255,255,0.08)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.12)); border-radius: 12px; overflow: hidden;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 0.5px solid var(--wdiv, rgba(255,255,255,0.08));">
+                  <span style="font-size: 14px; color: var(--wtext, #f5f5f7);">Перевод выделенного</span>
+                  <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--wtext, #f5f5f7); background: var(--wsurf2, rgba(255,255,255,0.14)); border: 0.5px solid var(--wborder, rgba(255,255,255,0.18)); padding: 4px 10px; border-radius: 7px;">⌘ ⌥ T</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 0.5px solid var(--wdiv, rgba(255,255,255,0.08));">
+                  <span style="font-size: 14px; color: var(--wtext, #f5f5f7);">Показывать в строке меню</span>
+                  <span style="width: 40px; height: 24px; border-radius: 999px; background: #30d158; position: relative; display: inline-block;"><span style="position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 999px; background: #fff;"></span></span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 16px;">
+                  <span style="font-size: 14px; color: var(--wtext, #f5f5f7);">Запускать при входе</span>
+                  <span style="width: 40px; height: 24px; border-radius: 999px; background: var(--wsurf2, rgba(255,255,255,0.14)); position: relative; display: inline-block;"><span style="position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 999px; background: #fff;"></span></span>
+                </div>
+              </div>
+            </div>
+            </sc-if>
+
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin: 22px auto 0; font-size: 13px; color: #86868b; max-width: 60ch;">Переключатель темы — справа в заголовке и в «Настройках». Стекло меняет цвет с системой, синий акцент `#0A84FF` — постоянный.</p>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: 'dark', tab: 'translate', transDir: 'en-ru', editorDir: 'en-ru', pdDir: 'en-ru', plDir: 'en-ru' };
+
+  renderVals() {
+    const light = this.state.theme === 'light';
+    const T = light
+      ? { wbg:'rgba(244,244,247,0.72)', wtitle:'rgba(255,255,255,0.5)', wsurf:'rgba(255,255,255,0.62)', wsurf2:'rgba(0,0,0,0.05)', wtext:'#1d1d1f', wmuted:'#57575c', wborder:'rgba(0,0,0,0.1)', wdiv:'rgba(0,0,0,0.07)', wsubtle:'rgba(0,0,0,0.02)' }
+      : { wbg:'rgba(36,36,40,0.72)', wtitle:'rgba(52,52,56,0.5)', wsurf:'rgba(255,255,255,0.08)', wsurf2:'rgba(255,255,255,0.14)', wtext:'#f5f5f7', wmuted:'rgba(235,235,245,0.6)', wborder:'rgba(255,255,255,0.16)', wdiv:'rgba(255,255,255,0.09)', wsubtle:'rgba(255,255,255,0.03)' };
+
+    const ACCENT = '#0a84ff';
+    const tab = this.state.tab;
+    const idleFg = T.wmuted;
+    const tabStyle = (name) => tab === name ? { bg: ACCENT, fg: '#fff' } : { bg: 'transparent', fg: idleFg };
+    const tt = tabStyle('translate'), tc = tabStyle('chat'), te = tabStyle('editor'), tse = tabStyle('settings');
+
+    const EN = 'Generate distinctive, production-grade interfaces that stand out.';
+    const RU = 'Создавайте отличительные интерфейсы производственного уровня, которые выделяются.';
+    const tEnSrc = this.state.transDir === 'en-ru';
+    const tSrc = tEnSrc ? 'English' : 'Русский';
+    const tTgt = tEnSrc ? 'Русский' : 'English';
+    const tSrcText = tEnSrc ? EN : RU;
+    const tTgtText = tEnSrc ? RU : EN;
+
+    const eEN = "I'll meet you at the cafe near the station around noon.";
+    const eRU = 'Я встречу тебя в кафе у вокзала около полудня.';
+    const eEnTop = this.state.editorDir === 'en-ru';
+    const eTop = eEnTop ? 'English' : 'Русский';
+    const eBottom = eEnTop ? 'Русский' : 'English';
+    const eTopText = eEnTop ? eEN : eRU;
+    const eBottomText = eEnTop ? eRU : eEN;
+    const eSwapLabel = eEnTop ? 'Писать на русском' : 'Switch to English';
+
+    // popup widgets (two desktops, independent swap)
+    const EN_FULL = 'English (US)', RU_FULL = 'Русский', EN_SHORT = 'EN', RU_SHORT = 'RU';
+    const pdEn = this.state.pdDir === 'en-ru';
+    const plEn = this.state.plDir === 'en-ru';
+
+    const seg = (on) => on ? { bg: ACCENT, fg: '#fff' } : { bg: 'transparent', fg: T.wmuted };
+    const sl = seg(light), sd = seg(!light);
+
+    return {
+      ...T,
+      themeLabel: light ? 'Светлая' : 'Тёмная',
+      themeIcon: light ? '☀' : '☾',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
+      setLight: () => this.setState({ theme: 'light' }),
+      setDark: () => this.setState({ theme: 'dark' }),
+      goTranslate: () => this.setState({ tab: 'translate' }),
+      goChat: () => this.setState({ tab: 'chat' }),
+      goEditor: () => this.setState({ tab: 'editor' }),
+      goSettings: () => this.setState({ tab: 'settings' }),
+      isTranslate: tab === 'translate',
+      isChat: tab === 'chat',
+      isEditor: tab === 'editor',
+      isSettings: tab === 'settings',
+      swapTrans: () => this.setState(s => ({ transDir: s.transDir === 'en-ru' ? 'ru-en' : 'en-ru' })),
+      swapEditor: () => this.setState(s => ({ editorDir: s.editorDir === 'en-ru' ? 'ru-en' : 'en-ru' })),
+      tSrc, tTgt, tSrcText, tTgtText,
+      eTop, eBottom, eTopText, eBottomText, eSwapLabel,
+      swapPd: () => this.setState(s => ({ pdDir: s.pdDir === 'en-ru' ? 'ru-en' : 'en-ru' })),
+      swapPl: () => this.setState(s => ({ plDir: s.plDir === 'en-ru' ? 'ru-en' : 'en-ru' })),
+      pdSrcShort: pdEn ? EN_SHORT : RU_SHORT, pdTgtShort: pdEn ? RU_SHORT : EN_SHORT,
+      pdSrcLabel: pdEn ? EN_FULL : RU_FULL, pdTgtLabel: pdEn ? RU_FULL : EN_FULL,
+      pdSrcText: pdEn ? EN : RU, pdTgtText: pdEn ? RU : EN,
+      plSrcShort: plEn ? EN_SHORT : RU_SHORT, plTgtShort: plEn ? RU_SHORT : EN_SHORT,
+      plSrcLabel: plEn ? EN_FULL : RU_FULL, plTgtLabel: plEn ? RU_FULL : EN_FULL,
+      plSrcText: plEn ? EN : RU, plTgtText: plEn ? RU : EN,
+      tTranslateBg: tt.bg, tTranslateFg: tt.fg,
+      tChatBg: tc.bg, tChatFg: tc.fg,
+      tEditorBg: te.bg, tEditorFg: te.fg,
+      tSettingsBg: tse.bg, tSettingsFg: tse.fg,
+      segLightBg: sl.bg, segLightFg: sl.fg,
+      segDarkBg: sd.bg, segDarkFg: sd.fg,
+    };
+  }
+}
+</script>
+</body>
+</html>
